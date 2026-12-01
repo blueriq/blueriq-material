@@ -125,5 +125,5 @@
     "mochawesome-merge": "^4.4.1",
     "mochawesome-report-generator": "^6.3.2"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.25.1"
 }
