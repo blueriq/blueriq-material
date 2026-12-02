@@ -6,7 +6,7 @@ pipeline {
   tools {
     jdk 'jdk-25'
     maven 'apache-maven-3.9'
-    nodejs 'node-22.14.0'
+    nodejs 'node-24'
     ant 'apache-ant-1.10'
   }
 
