@@ -17,6 +17,7 @@
     <scm.url>https://git.blueriq.com/blueriq/blueriq-material/tree/master</scm.url>
 
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
+    <maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
   </properties>
 
   <build>
@@ -49,6 +50,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-assembly-plugin</artifactId>
+        <version>${maven-assembly-plugin.version}</version>
         <executions>
           <execution>
             <configuration>

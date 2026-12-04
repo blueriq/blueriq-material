@@ -64,3 +64,6 @@ license.aql
 /runtime-clone
 tempVersion.txt
 /cypress/docker/runtime-clone/
+
+# Release staging (scripts/release.ps1)
+_release/

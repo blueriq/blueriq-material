@@ -1,24 +1,18 @@
 #!groovy
 @Library('cve-checks') _
 
-boolean isMaster = BRANCH_NAME == 'master'
+boolean isMaster = env.BRANCH_NAME == 'master'
 
 pipeline {
-  agent any
-
-  tools {
-    jdk 'jdk-25'
-    maven 'apache-maven-3.9'
-    nodejs 'node-24'
-    ant 'apache-ant-1.10'
+  agent {
+    kubernetes {
+      yamlFile 'build.yaml'
+      defaultContainer 'nodejs-build'
+    }
   }
 
   environment {
-    // pnpm runs as its native binary, fetched into PNPM_EXE_DIR by the install stage. Steps that run pnpm put
-    // PNPM_EXE_DIR first on PATH with withEnv, as tools are put back in front of PATH for every stage.
-    PNPM_VERSION = '12.26.0'
-    PNPM_EXE_DIR = "${env.WORKSPACE}\\.pnpm-bin"
-    // The npm-readonly credential, fed to build.xml's docker BuildKit secrets (--secret id=npm_username,env=NPM_USERNAME).
+    // The nodejs-build image's corepack pnpm wrapper self-authenticates to Artifactory from these.
     NPM_READONLY = credentials('npm-readonly')
     NPM_USERNAME = "${env.NPM_READONLY_USR}"
     NPM_PASSWORD = "${env.NPM_READONLY_PSW}"
@@ -35,145 +29,68 @@ pipeline {
     ])
   }
 
-  parameters {
-    booleanParam(
-      name: 'deploySnapshot',
-      defaultValue: false,
-      description: 'Select if you want to deploy a snapshot to artifactory.'
-    )
-    booleanParam(
-      name: 'isRelease',
-      defaultValue: false,
-      description: 'Select if you want to do a release build.'
-    )
-    string(
-      name: 'releaseVersion',
-      defaultValue: '1.0.x',
-      description: 'In case of a release-build please provide the release version.'
-    )
-    string(
-      name: 'developmentVersion',
-      defaultValue: '1.0.x-SNAPSHOT',
-      description: 'In case of a release-build please provide the next development version.'
-    )
-  }
-
   stages {
-    stage('prepare') {
+    stage('Prepare') {
       steps {
         updateGitlabCommitStatus name: 'Branch build', state: 'running'
         discoverReferenceBuild referenceJob: 'blueriq-material-build/master'
       }
     }
 
-    stage('install') {
+    stage('Install') {
       steps {
-        withEnv(["PATH+PNPM=${env.PNPM_EXE_DIR}"]) {
-          // npm pack fetches the package without running install scripts; Windows' bsdtar extracts pnpm.exe from it.
-          bat '''
-            if not exist "%PNPM_EXE_DIR%" mkdir "%PNPM_EXE_DIR%"
-            call npm pack @pnpm/exe.win32-x64@%PNPM_VERSION% --pack-destination "%PNPM_EXE_DIR%" || exit /b 1
-            %SystemRoot%\\System32\\tar.exe -xzf "%PNPM_EXE_DIR%\\pnpm-exe.win32-x64-%PNPM_VERSION%.tgz" -C "%PNPM_EXE_DIR%" --strip-components=1 package/pnpm.exe || exit /b 1
-            call node -v
-            call pnpm -v
-            call pnpm install --frozen-lockfile --ignore-scripts
-            call pnpm run ng:version
-          '''
-        }
+        sh 'pnpm install --frozen-lockfile --ignore-scripts'
+        sh 'pnpm run ng:version'
       }
     }
-    stage('verify & build') {
+
+    stage('Verify & build') {
       parallel {
-        stage('test') {
+        stage('Test') {
           steps {
-            withEnv(["PATH+PNPM=${env.PNPM_EXE_DIR}"]) {
-              bat 'pnpm run verify'
+            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+              sh 'pnpm run verify'
             }
           }
         }
-        stage('eslint') {
+        stage('ESLint') {
           steps {
-            withEnv(["PATH+PNPM=${env.PNPM_EXE_DIR}"]) {
-              bat 'pnpm run eslint --format checkstyle --output-file eslint_results_checkstyle.xml'
+            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+              sh 'pnpm run eslint --format checkstyle --output-file eslint_results_checkstyle.xml'
             }
           }
         }
-        stage('stylelint') {
+        stage('Stylelint') {
           steps {
-            bat 'node_modules\\.bin\\stylelint --custom-formatter node_modules/stylelint-checkstyle-reporter/index.js src/**/*.scss -o stylelint_results_checkstyle.xml'
+            // Quoted, so stylelint expands the glob itself: the shell would only match one directory level.
+            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+              sh 'pnpm exec stylelint --custom-formatter node_modules/stylelint-checkstyle-reporter/index.js ' +
+                '"src/**/*.scss" -o stylelint_results_checkstyle.xml'
+            }
           }
         }
-        stage('build') {
+        stage('Build') {
           steps {
-            bat 'ant -f scripts/docker/build.xml build ' +
-              '-Ddocker.host=bq-build-lin.blueriq.local ' +
-              "-Dcommit=${env.GIT_COMMIT} " +
-              "-DisRelease=${params.isRelease}"
+            sh 'pnpm run build --progress=false'
           }
         }
       }
     }
 
-    stage('deploy snapshot') {
-      when { expression { params.deploySnapshot } }
+    stage('Publish SBOM') {
       steps {
-        bat 'mvn clean deploy'
-      }
-    }
-
-    stage('release') {
-      when { expression { params.isRelease } }
-      steps {
-        script {
-          // update versions and tag
-          def tag = "blueriq-material-theme-${params.releaseVersion}"
-
-          bat "mvn versions:set -DnewVersion=${params.releaseVersion} -DgenerateBackupPoms=false"
-          bat "git commit -am \"chore: prepare release ${tag}\""
-          bat "git tag ${tag}"
-
-          // release
-          bat "mvn -B deploy"
-          bat "git push origin ${tag}"
-
-          // update to next development version
-          bat "mvn versions:set -DnewVersion=${params.developmentVersion} -DgenerateBackupPoms=false"
-          bat "git commit -am \"chore: prepare for next development iteration ${params.developmentVersion}\""
-          bat "git push origin HEAD"
-        }
-      }
-    }
-
-    stage('publish docs') {
-      when { expression { params.isRelease } }
-      steps {
-        withEnv(["PATH+PNPM=${env.PNPM_EXE_DIR}"]) {
-          bat "pnpm run docs --silent --name \"@blueriq/material - ${params.releaseVersion}\""
-        }
-        withCredentials([usernamePassword(credentialsId: 'bq-docs-publish-credentials', passwordVariable: 'docsPass', usernameVariable: 'docsUser'), string(credentialsId: 'bq-docs-publish-host', variable: 'docsHost')]) {
-          bat "build-publish-docs.bat ${params.releaseVersion} %docsHost% %docsUser% %docsPass%"
-        }
-      }
-    }
-
-    stage('publish SBOM') {
-      steps {
-        withEnv(["PATH+PNPM=${env.PNPM_EXE_DIR}"]) {
-          bat 'pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --sbom-type application --prod --no-optional ' +
-            '--fail-if-no-match --filter-prod "blueriq-material..." --out material-theme-sbom-cyclonedx.json'
-        }
+        sh 'pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --sbom-type application --prod --no-optional ' +
+          '--fail-if-no-match --filter-prod "blueriq-material..." --out material-theme-sbom-cyclonedx.json'
         script {
           cveCheck.publishSbom(
             component: 'blueriq-material-theme',
             artifact : 'material-theme-sbom-cyclonedx.json',
-            release  : params.isRelease,
-            version  : params.releaseVersion,
+            release  : false,
             latest   : isMaster
           )
         }
       }
     }
-
   }
 
   post {
@@ -222,10 +139,6 @@ pipeline {
     unsuccessful {
       updateGitlabCommitStatus name: 'Branch build', state: 'failed'
     }
-
-    cleanup {
-      deleteDir()
-    }
   }
 
 }
@@ -241,12 +154,20 @@ def notifyBuildStatus() {
 }
 
 def pushToGithub() {
-  withCredentials([usernamePassword(credentialsId: 'blueriq-material_github.com', passwordVariable: 'GIT_PASSWORD', usernameVariable: 'GIT_USERNAME')]) {
-    // We want the tags now that where not fetched in the 'checkout' stage
-    bat 'git fetch --tags'
-    // Push straight to the remote URL rather than `git remote add`, which persists the credential
-    // into .git/config and fails on a re-run because the remote already exists. @ suppresses the echo.
-    bat '@git push "https://%GIT_USERNAME%:%GIT_PASSWORD%@github.com/blueriq/blueriq-material.git" master'
-    bat '@git push "https://%GIT_USERNAME%:%GIT_PASSWORD%@github.com/blueriq/blueriq-material.git" --tags'
+  withCredentials([sshUserPrivateKey(credentialsId: 'bq-ci-pipeline git.blueriq.com key', keyFileVariable: 'GITLAB_KEY'),
+                   usernamePassword(credentialsId: 'blueriq-material_github.com', usernameVariable: 'GIT_USERNAME', passwordVariable: 'GIT_PASSWORD')]) {
+    // The checkout fetched no tags, so get them from GitLab with the checkout's own key. GitHub gets the token from an
+    // askpass script, so it is neither on the command line nor in .git/config.
+    sh '''
+      GIT_SSH_COMMAND="ssh -i $GITLAB_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" git fetch --tags origin
+
+      askpass="$WORKSPACE_TMP/github-askpass.sh"
+      mkdir -p "$WORKSPACE_TMP"
+      printf '#!/bin/sh\\ncase "$1" in Username*) printf "%%s\\\\n" "$GIT_USERNAME" ;; *) printf "%%s\\\\n" "$GIT_PASSWORD" ;; esac\\n' > "$askpass"
+      chmod 700 "$askpass"
+      export GIT_ASKPASS="$askpass"
+
+      git push --atomic --tags https://github.com/blueriq/blueriq-material.git HEAD:refs/heads/master
+    '''
   }
 }
