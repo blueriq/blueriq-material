@@ -7,16 +7,13 @@ spec:
     - name: jnlp
       resources:
         requests:
-          memory: '2Gi'
+          memory: '4Gi'
     - name: java-build
       image: docker-internal.blueriq.com/build-java-jdk25:1.2@sha256:26ae978a6a9b867b4aa17679b248798ea2a8b23ab803c28c86db69f92a26ca94
       command:
         - sleep
       args:
         - infinity
-      resources:
-        requests:
-          memory: '1Gi'
     - name: nodejs-build
       image: docker-internal.blueriq.com/nodejs-build:24.22.3-ubi-9.5-1736404036@sha256:5ff17722c44582fb704f7dc7a8a7fb665ea5a5dbde35b562d74c03a5dd235e3b
       env:
@@ -31,9 +28,6 @@ spec:
         - sleep
       args:
         - infinity
-      resources:
-        requests:
-          memory: '3Gi'
     - name: jfrog-cli
       image: docker-internal.blueriq.com/jfrog/jfrog-cli-v2-jf:2.136.0@sha256:8fc8e17646cc0afc7ee7796497b7171ae5da3f7d0888bbd0582d92783ce14b94
       env:
