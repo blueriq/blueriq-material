@@ -1,24 +1,32 @@
 import type { Mocked } from 'vitest';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import {
   LiveUpdate,
   LiveUpdateAction,
   LiveUpdatesConnectionLostAction,
+  LiveUpdatesExpiredAction,
   LiveUpdatesReconnectedAction,
+  LiveUpdatesSessionEndedAction,
+  LiveUpdatesUserChangedAction,
   PingUpdate,
   TaskAvailableZoneUpdate,
   TaskCompletedUpdate,
   TaskCompletedZoneUpdate,
 } from '@blueriq/angular/live-updates';
 import { provideMockActions } from '@ngrx/effects/testing';
-import { LiveUpdatesEffect } from '@shared/effects/live-updates/live-updates.effect';
+import { GATEWAY_USER_INFO_URL, LiveUpdatesEffect } from '@shared/effects/live-updates/live-updates.effect';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
+
+const USER_INFO_URL = '/auth/userInfo';
 
 describe('Live Updates Effect', () => {
   let actions: Subject<any>;
   let effects: LiveUpdatesEffect;
   let toastrServiceSpy: ToastrService;
+  let httpTestingController: HttpTestingController;
 
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
@@ -31,10 +39,18 @@ describe('Live Updates Effect', () => {
       providers: [
         LiveUpdatesEffect,
         provideMockActions(() => actions),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: GATEWAY_USER_INFO_URL, useValue: USER_INFO_URL },
         { provide: ToastrService, useValue: toastrServiceSpy },
       ],
     }).compileComponents();
     effects = TestBed.inject(LiveUpdatesEffect);
+    httpTestingController = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    httpTestingController.verify();
   });
 
   it('responds on Notification live update', async () => {
@@ -151,6 +167,97 @@ describe('Live Updates Effect', () => {
     await vi.advanceTimersByTimeAsync(0);
 
     expect(toastrServiceSpy.info).toHaveBeenCalledWith('The connection with the event bus has been reestablished. Reload to get the latest changes.', 'Connection reestablished');
+  });
+
+  it('does not show anything for an expired connection', async () => {
+    effects.reconnectedActions$.subscribe();
+    effects.connectionLostActions$.subscribe();
+    effects.sessionEndedActions$.subscribe();
+    effects.userChangedActions$.subscribe();
+    effects.liveUpdateAction$.subscribe();
+
+    actions.next(new LiveUpdatesExpiredAction());
+    actions.next(new LiveUpdatesExpiredAction());
+
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(toastrServiceSpy.info).not.toHaveBeenCalled();
+    expect(toastrServiceSpy.success).not.toHaveBeenCalled();
+    expect(toastrServiceSpy.error).not.toHaveBeenCalled();
+    expect(toastrServiceSpy.warning).not.toHaveBeenCalled();
+  });
+
+  it('does respond to the end of the session when the gateway confirms it', async () => {
+    effects.sessionEndedActions$.subscribe();
+    actions.next(new LiveUpdatesSessionEndedAction());
+
+    httpTestingController.expectOne(USER_INFO_URL).flush(null, { status: 401, statusText: 'Unauthorized' });
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(toastrServiceSpy.warning).toHaveBeenCalledWith('You are no longer logged in. Log in again to receive the live updates that are meant for you.',
+      'Logged out');
+  });
+
+  it('does respond to the end of the session when the gateway answers without a user name', async () => {
+    effects.sessionEndedActions$.subscribe();
+    actions.next(new LiveUpdatesSessionEndedAction());
+
+    httpTestingController.expectOne(USER_INFO_URL).flush({});
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(toastrServiceSpy.warning).toHaveBeenCalled();
+  });
+
+  it('does respond to the end of the session when the gateway cannot be reached', async () => {
+    effects.sessionEndedActions$.subscribe();
+    actions.next(new LiveUpdatesSessionEndedAction());
+
+    httpTestingController.expectOne(USER_INFO_URL).error(new ProgressEvent('error'));
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(toastrServiceSpy.warning).toHaveBeenCalled();
+  });
+
+  it('warns that live updates are no longer linked to the login when the gateway still knows the user', async () => {
+    effects.sessionEndedActions$.subscribe();
+    actions.next(new LiveUpdatesSessionEndedAction());
+
+    httpTestingController.expectOne(USER_INFO_URL).flush({ name: 'Behandelaar' });
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(toastrServiceSpy.warning).toHaveBeenCalledOnce();
+    expect(toastrServiceSpy.warning).toHaveBeenCalledWith('Live updates are no longer linked to your login, so the updates meant for' +
+      ' you do not arrive. Reload the page to receive them again.', 'Live updates interrupted');
+  });
+
+  it('does respond to the end of the session without asking when no gateway user info is provided', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        LiveUpdatesEffect,
+        provideMockActions(() => actions),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ToastrService, useValue: toastrServiceSpy },
+      ],
+    });
+    httpTestingController = TestBed.inject(HttpTestingController);
+    TestBed.inject(LiveUpdatesEffect).sessionEndedActions$.subscribe();
+    actions.next(new LiveUpdatesSessionEndedAction());
+
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(toastrServiceSpy.warning).toHaveBeenCalled();
+  });
+
+  it('does respond to a change of user without asking the gateway', async () => {
+    effects.userChangedActions$.subscribe();
+    actions.next(new LiveUpdatesUserChangedAction('Behandelaar', 'Aanvrager'));
+
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(toastrServiceSpy.warning).toHaveBeenCalledWith('Another user has logged in in this browser. Reload the page to continue as that user.',
+      'Logged in as another user');
   });
 
 });
