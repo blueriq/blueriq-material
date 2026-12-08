@@ -32,14 +32,24 @@ pipeline {
   stages {
     stage('install pnpm') {
       steps {
-        withEnv(["PATH+PNPM=${env.PNPM_EXE_DIR}"]) {
-          // npm pack fetches the package without running install scripts; Windows' bsdtar extracts pnpm.exe from it.
-          bat '''
-            if not exist "%PNPM_EXE_DIR%" mkdir "%PNPM_EXE_DIR%"
-            call npm pack @pnpm/exe.win32-x64@%PNPM_VERSION% --pack-destination "%PNPM_EXE_DIR%" || exit /b 1
-            %SystemRoot%\\System32\\tar.exe -xzf "%PNPM_EXE_DIR%\\pnpm-exe.win32-x64-%PNPM_VERSION%.tgz" -C "%PNPM_EXE_DIR%" --strip-components=1 package/pnpm.exe || exit /b 1
-            call pnpm -v
-          '''
+        withEnv(["PATH+PNPM=${env.PNPM_EXE_DIR}", 'NPM_REGISTRY=https://artifactory.blueriq.com/artifactory/api/npm/yarn/']) {
+          withCredentials([usernamePassword(credentialsId: 'npm-readonly', usernameVariable: 'NPM_USERNAME', passwordVariable: 'NPM_PASSWORD')]) {
+            // npm reads the registry and the npm-readonly credential from per-registry config environment, not from the
+            // agent's own npm config. The @ keeps cmd from echoing the encoded password.
+            // npm pack fetches the package without running install scripts; Windows' bsdtar extracts pnpm.exe from it.
+            bat '''
+              @for /f "usebackq delims=" %%a in (`node -e "process.stdout.write(Buffer.from(process.env.NPM_PASSWORD).toString('base64'))"`) do @set "NPM_PASSWORD_B64=%%a"
+              if not defined NPM_PASSWORD_B64 exit /b 1
+              set "NPM_REGISTRY_KEY=%NPM_REGISTRY:https:=%"
+              set "npm_config_registry=%NPM_REGISTRY%"
+              set "npm_config_%NPM_REGISTRY_KEY%:username=%NPM_USERNAME%"
+              @set "npm_config_%NPM_REGISTRY_KEY%:_password=%NPM_PASSWORD_B64%"
+              if not exist "%PNPM_EXE_DIR%" mkdir "%PNPM_EXE_DIR%"
+              call npm pack @pnpm/exe.win32-x64@%PNPM_VERSION% --pack-destination "%PNPM_EXE_DIR%" || exit /b 1
+              %SystemRoot%\\System32\\tar.exe -xzf "%PNPM_EXE_DIR%\\pnpm-exe.win32-x64-%PNPM_VERSION%.tgz" -C "%PNPM_EXE_DIR%" --strip-components=1 package/pnpm.exe || exit /b 1
+              call pnpm -v
+            '''
+          }
         }
       }
     }
