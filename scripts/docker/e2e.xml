@@ -2,7 +2,6 @@
 <project name="material-e2e" xmlns:if="ant:if" xmlns:unless="ant:unless">
 
   <!-- input properties -->
-  <property name="npmrcFileLocation" value="${user.home}/.npmrc"/>
 
   <property environment="env"/>
 
@@ -72,7 +71,6 @@
   </target>
 
   <target name="create-build-image">
-    <copy file="${npmrcFileLocation}" tofile="${sources.dir}/.npmrc" failonerror="false"/>
 
     <create-image execution.dir="${sources.dir}"
                   docker.file="cypress/Dockerfile.cypress"

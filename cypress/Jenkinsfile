@@ -67,12 +67,10 @@ pipeline {
 
     stage('cypress image') {
       steps {
-        withCredentials([file(credentialsId: 'npmrc_file', variable: 'npmrc_file'),
-                         usernamePassword(credentialsId: 'npm-readonly', usernameVariable: 'NPM_USERNAME', passwordVariable: 'NPM_PASSWORD')]) {
+        withCredentials([usernamePassword(credentialsId: 'npm-readonly', usernameVariable: 'NPM_USERNAME', passwordVariable: 'NPM_PASSWORD')]) {
           bat "ant -f scripts/docker/e2e.xml create-build-image " +
             "-Ddocker.host=bq-docker-lin.blueriq.local " +
-            "-Dcommit=${env.GIT_COMMIT} " +
-            "-DnpmrcFileLocation=${npmrc_file}"
+            "-Dcommit=${env.GIT_COMMIT}"
         }
       }
     }

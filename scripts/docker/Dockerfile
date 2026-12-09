@@ -11,7 +11,7 @@ RUN --mount=type=bind,target=/docker-context \
     cd /docker-context/; \
     find . -name "package.json" -mindepth 0 -maxdepth 4 -exec cp --parents "{}" /usr/src/ \;
 
-# Copy npmrc, pnpm-lock.yaml and pnpm-workspace.yaml files if they exist into the layer. This uses a bind mount and
+# Copy pnpm-lock.yaml and pnpm-workspace.yaml files if they exist into the layer. This uses a bind mount and
 # checks if the files exist instead of Docker's COPY instruction. Docker fails if a file does not exist, which should
 # be a valid option.
 RUN --mount=type=bind,target=/docker-context \
