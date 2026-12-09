@@ -17,6 +17,7 @@ import { StoreModule } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { provideDateFormats } from '@shared/date/bq-date-parser';
 import { provideBqEffects } from '@shared/effects/bq-effects.providers';
+import { GATEWAY_USER_INFO_URL } from '@shared/effects/live-updates/live-updates.effect';
 import { provideToastr } from 'ngx-toastr';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
@@ -98,6 +99,7 @@ export const appConfig: ApplicationConfig = {
 
     /* Blueriq Theme */
     provideBqEffects(),
+    { provide: GATEWAY_USER_INFO_URL, useValue: `${environment.dashboardAuthUrl}/userInfo` },
     provideAssetComponents(),
     provideButtonComponents(),
     provideCommentComponents(),
