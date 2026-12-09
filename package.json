@@ -96,10 +96,10 @@
     "@eslint/js": "9.39.5",
     "@stylistic/eslint-plugin": "5.10.0",
     "@types/node": "22.20.7",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
-    "@typescript-eslint/types": "8.74.0",
-    "@typescript-eslint/utils": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
+    "@typescript-eslint/types": "8.75.0",
+    "@typescript-eslint/utils": "8.75.0",
     "@vitest/coverage-v8": "4.1.12",
     "eslint": "9.39.5",
     "eslint-formatter-checkstyle": "9.0.1",
@@ -125,5 +125,5 @@
     "mochawesome-merge": "^4.4.1",
     "mochawesome-report-generator": "^6.3.2"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.28.0"
 }
