@@ -230,17 +230,17 @@ importers:
         specifier: 21.2.27
         version: 21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@blueriq/angular':
-        specifier: 0.24.0
-        version: 0.24.0(e58a342916107412b17c090fbd76f161)
+        specifier: 0.26.1
+        version: 0.26.1(322d2efc9375c21da9a91f48e7cb2e45)
       '@blueriq/core':
-        specifier: 0.24.0
-        version: 0.24.0
+        specifier: 0.26.1
+        version: 0.26.1
       '@blueriq/dashboard':
-        specifier: 0.24.0
-        version: 0.24.0(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@blueriq/angular@0.24.0(e58a342916107412b17c090fbd76f161))(@blueriq/core@0.24.0)(@ngrx/effects@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@ngrx/store@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 0.26.1
+        version: 0.26.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@blueriq/angular@0.26.1(322d2efc9375c21da9a91f48e7cb2e45))(@blueriq/core@0.26.1)(@ngrx/effects@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@ngrx/store@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)
       '@blueriq/devtools':
-        specifier: 0.24.0
-        version: 0.24.0(rxjs@7.8.2)
+        specifier: 0.26.1
+        version: 0.26.1(rxjs@7.8.2)
       '@danielmoncada/angular-datetime-picker':
         specifier: 22.0.0
         version: 22.0.0(@angular/cdk@21.2.14(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))
@@ -1244,16 +1244,16 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@blueriq/angular@0.24.0':
-    resolution: {integrity: sha512-uOTRFI5lKMNDmuLNLDj0B5g5w81f0wLtQMr+qCD8TiCLF4sy00UFZ9A5d3Xkv6EqzZ/JDckkMxL+qlE83nDwIQ==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/angular/-/@blueriq/angular-0.24.0.tgz}
+  '@blueriq/angular@0.26.1':
+    resolution: {integrity: sha512-BoiD7UNyXVtFMD2Uv/K/CvdC+D8tvshHQRDtiN68tOGKzeF1Hz8d8nRTygwyKy9V4WewWKOuhTBRiWc1E968uw==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/angular/-/@blueriq/angular-0.26.1.tgz}
     peerDependencies:
-      '@angular/common': ^20.3.0 || ^21.0.0 || ^22.0.0
-      '@angular/core': ^20.3.0 || ^21.0.0 || ^22.0.0
-      '@angular/forms': ^20.3.0 || ^21.0.0 || ^22.0.0
-      '@blueriq/core': 0.24.0
-      '@blueriq/devtools': 0.24.0
-      '@ngrx/effects': ^20.0.0 || ^21.0.0 || ^22.0.0
-      '@ngrx/store': ^20.0.0 || ^21.0.0 || ^22.0.0
+      '@angular/common': ^21.2.0 || ^22.0.0
+      '@angular/core': ^21.2.0 || ^22.0.0
+      '@angular/forms': ^21.2.0 || ^22.0.0
+      '@blueriq/core': 0.26.1
+      '@blueriq/devtools': 0.26.1
+      '@ngrx/effects': ^21.1.0 || ^22.0.0
+      '@ngrx/store': ^21.1.0 || ^22.0.0
       '@stomp/rx-stomp': ^2.0.1
       '@stomp/stompjs': ^7.1.1
       rxjs: ^7.8.1
@@ -1261,20 +1261,20 @@ packages:
       '@blueriq/devtools':
         optional: true
 
-  '@blueriq/core@0.24.0':
-    resolution: {integrity: sha512-advh0FaDpT+k8Cngkyi5F//khitVOED8czrKvEYzQ7Bf603cECy9TTQWdiXSM1c1X1dReFNiGcGdJOvKLW3ZkA==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/core/-/@blueriq/core-0.24.0.tgz}
+  '@blueriq/core@0.26.1':
+    resolution: {integrity: sha512-Fhr+GB0tiLcd7Cm+uni2Fdlzp7IfueVyAJaaPOMUkik4XToz3RDOuqZuU9GQf+MAB7IGDbJuibH7Ur9Mq33TXA==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/core/-/@blueriq/core-0.26.1.tgz}
 
-  '@blueriq/dashboard@0.24.0':
-    resolution: {integrity: sha512-/5GTzPy5TjREP+Vl5o6S7jWpF9CDjlJDqGB7VujhlQaT4Nok3bb4gb7fs8FRhtGIh7iSEm8hTidcT6NN6V0A3Q==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/dashboard/-/@blueriq/dashboard-0.24.0.tgz}
+  '@blueriq/dashboard@0.26.1':
+    resolution: {integrity: sha512-5fZ8S7iQKJyxc+XgCYxXwpFyuxWMf2ehJ1sqZ1TxMMBjxuHefBiti97Clt62ehEd34wwyNH7iuwR1Crio3pDGw==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/dashboard/-/@blueriq/dashboard-0.26.1.tgz}
     peerDependencies:
-      '@angular/core': ^20.3.0 || ^21.0.0 || ^22.0.0
-      '@blueriq/angular': 0.24.0
-      '@blueriq/core': 0.24.0
-      '@ngrx/effects': ^20.0.0 || ^21.0.0 || ^22.0.0
+      '@angular/core': ^21.2.0 || ^22.0.0
+      '@blueriq/angular': 0.26.1
+      '@blueriq/core': 0.26.1
+      '@ngrx/effects': ^21.1.0 || ^22.0.0
       rxjs: ^7.8.1
 
-  '@blueriq/devtools@0.24.0':
-    resolution: {integrity: sha512-TfCCRFef5vPO47+wRD5E0MxdNUtO0yFS61jmhe1FCQs4D1Gd9YhX3gkc4MwGr43pUSdXD+EEhCvt5KyYA2XVrQ==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/devtools/-/@blueriq/devtools-0.24.0.tgz}
+  '@blueriq/devtools@0.26.1':
+    resolution: {integrity: sha512-OpOpBgHPSK+iD1Kvs9fQzqYJe/fHOTM3UZ3MtVWKAcu01b5E8PRcJziQL2A834E9KbtK9GM5TX37tVHWXSTddg==, tarball: https://artifactory.blueriq.com/artifactory/api/npm/yarn/@blueriq/devtools/-/@blueriq/devtools-0.26.1.tgz}
     peerDependencies:
       rxjs: ^7.8.0
 
@@ -7447,12 +7447,12 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@blueriq/angular@0.24.0(e58a342916107412b17c090fbd76f161)':
+  '@blueriq/angular@0.26.1(322d2efc9375c21da9a91f48e7cb2e45)':
     dependencies:
       '@angular/common': 21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
       '@angular/core': 21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)
       '@angular/forms': 21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
-      '@blueriq/core': 0.24.0
+      '@blueriq/core': 0.26.1
       '@ngrx/effects': 21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@ngrx/store@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)
       '@ngrx/store': 21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
       '@stomp/rx-stomp': 2.4.0(@stomp/stompjs@7.5.0)(rxjs@7.8.2)(uuid@14.0.3)
@@ -7461,24 +7461,24 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.9.1
     optionalDependencies:
-      '@blueriq/devtools': 0.24.0(rxjs@7.8.2)
+      '@blueriq/devtools': 0.26.1(rxjs@7.8.2)
 
-  '@blueriq/core@0.24.0':
+  '@blueriq/core@0.26.1':
     dependencies:
       css-selector-parser: 1.4.1
       tslib: 2.9.1
 
-  '@blueriq/dashboard@0.24.0(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@blueriq/angular@0.24.0(e58a342916107412b17c090fbd76f161))(@blueriq/core@0.24.0)(@ngrx/effects@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@ngrx/store@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@blueriq/dashboard@0.26.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@blueriq/angular@0.26.1(322d2efc9375c21da9a91f48e7cb2e45))(@blueriq/core@0.26.1)(@ngrx/effects@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@ngrx/store@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
       '@angular/core': 21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3)
-      '@blueriq/angular': 0.24.0(e58a342916107412b17c090fbd76f161)
-      '@blueriq/core': 0.24.0
+      '@blueriq/angular': 0.26.1(322d2efc9375c21da9a91f48e7cb2e45)
+      '@blueriq/core': 0.26.1
       '@ngrx/effects': 21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(@ngrx/store@21.1.1(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)
       rxjs: 7.8.2
       tslib: 2.9.1
       uuid: 14.0.3
 
-  '@blueriq/devtools@0.24.0(rxjs@7.8.2)':
+  '@blueriq/devtools@0.26.1(rxjs@7.8.2)':
     dependencies:
       rxjs: 7.8.2
       tslib: 2.9.1
