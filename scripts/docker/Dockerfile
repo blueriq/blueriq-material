@@ -1,5 +1,5 @@
 # syntax = docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM docker-internal.blueriq.com/nodejs-build:24.22.3-ubi-9.5-1736404036@sha256:5ff17722c44582fb704f7dc7a8a7fb665ea5a5dbde35b562d74c03a5dd235e3b as node-base
+FROM docker-internal.blueriq.com/nodejs-build:24.22.3-ubi-9.5-1736404036@sha256:1739a9addbd2cdbb315d88b597c0f4239fc427dd4989f418f9c4bcbd4ded199a as node-base
 
 FROM node-base AS packages
 
