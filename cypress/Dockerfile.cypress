@@ -11,14 +11,13 @@ RUN --mount=type=bind,target=/docker-context \
     cd /docker-context/; \
     find . -name "package.json" -mindepth 0 -maxdepth 4 -exec cp --parents "{}" /usr/src/ \;
 
-# Copy npmrc, pnpm-lock.yaml and pnpm-workspace.yaml files if they exist into the layer. This uses a bind mount and
+# Copy pnpm-lock.yaml and pnpm-workspace.yaml files if they exist into the layer. This uses a bind mount and
 # checks if the files exist instead of Docker's COPY instruction. Docker fails if a file does not exist, which should
 # be a valid option.
 RUN --mount=type=bind,target=/docker-context \
     cd /docker-context/; \
     [ -e pnpm-lock.yaml ] && cp pnpm-lock.yaml /usr/src/ ; \
     [ -e pnpm-workspace.yaml ] && cp pnpm-workspace.yaml /usr/src/ ; \
-    [ -e .npmrc ] && cp .npmrc /usr/src/ ; \
     exit 0
 
 ########################################################################################################################
@@ -51,7 +50,13 @@ COPY --from=workspace /usr/src/ /usr/src/
 WORKDIR /usr/src
 
 # The cypress base image ships Node but not pnpm; install it so the in-container `pnpm run e2e:reporting` step can run.
-RUN cp /usr/src/.npmrc "$HOME/.npmrc" && npm install -g pnpm@12.28.0
+RUN --mount=type=secret,id=npm_username,env=NPM_USERNAME,required=true \
+    --mount=type=secret,id=npm_password,env=NPM_PASSWORD,required=true \
+    --mount=type=tmpfs,target=/run/npm \
+    registry=//artifactory.blueriq.com/artifactory/api/npm/yarn/ && \
+    printf '%s\n' "registry=https:$registry" "${registry}:username=$NPM_USERNAME" \
+      "${registry}:_password=$(printf %s "$NPM_PASSWORD" | base64 -w0)" > /run/npm/npmrc && \
+    NPM_CONFIG_USERCONFIG=/run/npm/npmrc npm install -g pnpm@12.28.0
 
 ENTRYPOINT [""]
 
