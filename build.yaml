@@ -9,7 +9,7 @@ spec:
         requests:
           memory: '8Gi'
     - name: nodejs-build
-      image: docker-internal.blueriq.com/nodejs-build:24.22.3-ubi-9.5-1736404036@sha256:1739a9addbd2cdbb315d88b597c0f4239fc427dd4989f418f9c4bcbd4ded199a
+      image: docker-internal.blueriq.com/nodejs-build:24.22.3-ubi-9.5-1736404036@sha256:7e9198aa634cc1dac6cb57158dcccc2497b78272368c482ca1b1ff820c6f4351
       env:
         - name: TZ
           value: Europe/Amsterdam
