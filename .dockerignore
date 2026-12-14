@@ -1,5 +1,0 @@
-dist/
-node_modules/
-.pnpm-bin/
-/cypress/docker/preparations/
-.npmrc

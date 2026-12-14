@@ -2,6 +2,7 @@
   "id": "Blueriq",
   "realm": "Blueriq",
   "enabled": true,
+  "sslRequired": "none",
   "roles": {
     "realm": [
       {
