@@ -15,7 +15,9 @@ function Get-RuntimeProperties([string] $RuntimeUrl, [string] $RuntimeBranch) {
   New-Item -ItemType Directory -Force $Preparations | Out-Null
   $archive = "$Preparations/runtime-parent-pom.tar"
   Invoke-Checked { git archive --remote=$RuntimeUrl --output=$archive $RuntimeBranch Runtime/parent/pom.xml }
-  Invoke-Checked { & "$env:SystemRoot\System32\tar.exe" -x -f $archive -C $Preparations }
+  # On Windows, its own tar rather than one an earlier PATH entry (Git for Windows) provides.
+  $tar = if ($IsLinux) { 'tar' } else { "$env:SystemRoot\System32\tar.exe" }
+  Invoke-Checked { & $tar -x -f $archive -C $Preparations }
   ([xml](Get-Content "$Preparations/Runtime/parent/pom.xml")).project.properties
 }
 

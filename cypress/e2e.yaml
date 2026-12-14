@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  generateName: blueriq-material-e2e-pod-
+spec:
+  # The browser and the containers must reach the dashboards stack under the same name, because the gateway hands it
+  # out in redirects: host.docker.internal maps to the pod itself here, and to the pod through host-gateway inside the
+  # containers. The local scripts in docker/ use the same name.
+  hostAliases:
+    - ip: '127.0.0.1'
+      hostnames:
+        - host.docker.internal
+  containers:
+    - name: jnlp
+      resources:
+        requests:
+          memory: '4Gi'
+    - name: nodejs-build
+      image: docker-internal.blueriq.com/nodejs-build:24.22.3-ubi-9.5-1736404036@sha256:7e9198aa634cc1dac6cb57158dcccc2497b78272368c482ca1b1ff820c6f4351
+      env:
+        - name: TZ
+          value: Europe/Amsterdam
+        - name: pnpm_config_store_dir
+          value: /pnpm/store
+      volumeMounts:
+        - name: pnpm-store
+          mountPath: /pnpm/store
+      command:
+        - sleep
+      args:
+        - infinity
+    - name: java-build
+      image: docker-internal.blueriq.com/build-java-jdk25:1.2@sha256:26ae978a6a9b867b4aa17679b248798ea2a8b23ab803c28c86db69f92a26ca94
+      command:
+        - sleep
+      args:
+        - infinity
+    # Must stay on the cypress version in package.json, otherwise Cypress downloads its own binary at runtime, which the
+    # CI firewall blocks.
+    - name: cypress
+      image: docker-internal.blueriq.com/cypress/included:15.8.2@sha256:d40a3fef1bf215a6ee9f9966ec3dbd75f46ae55d6af288c1ef7522329fcfab8d
+      env:
+        - name: TZ
+          value: Europe/Amsterdam
+      command:
+        - sleep
+      args:
+        - infinity
+    # The Docker daemon the e2e stacks run on; the Jenkinsfile runs docker compose in this container.
+    - name: dind
+      image: docker-internal.blueriq.com/docker:29.10.1-dind@sha256:637dfe00c0d4978768f4037864ecf8cb35f7a7ca6125f588fda21846f324141f
+      securityContext:
+        privileged: true
+      env:
+        # Without TLS, dockerd listens on tcp://0.0.0.0:2375 inside the pod.
+        - name: DOCKER_TLS_CERTDIR
+          value: ''
+      args:
+        # Docker's default 172.17.0.0/16 bridge would take the pod's route to the Jenkins controller (172.17.60.44).
+        - --bip=100.100.0.1/24
+        - --default-address-pool=base=100.100.16.0/20,size=24
+        # The pod cannot reach Docker Hub; Artifactory mirrors it.
+        - --registry-mirror=https://docker-internal.blueriq.com
+      resources:
+        requests:
+          # The containers are placed in the node's /docker cgroup, outside this pod, so this request merely makes the
+          # scheduler reserve room for them. Limits cannot be enforced through the pod.
+          cpu: '500m'
+          memory: '3Gi'
+  volumes:
+    - name: pnpm-store
+      persistentVolumeClaim:
+        claimName: pnpm-store-pvc

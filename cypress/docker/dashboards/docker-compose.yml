@@ -41,6 +41,9 @@ services:
       JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8000
       KEYCLOAK_HOST: ${KEYCLOAK_HOST:-host.docker.internal:9079}
       FRONTEND_HOST: ${FRONTEND_HOST:-host.docker.internal:9081}
+    # Docker Desktop provides host.docker.internal itself; a Linux daemon (CI) needs the mapping.
+    extra_hosts:
+      - host.docker.internal:host-gateway
   e2e-runtime:
     build:
       context: ../
@@ -54,6 +57,8 @@ services:
       - e2e-postgres
     environment:
       KEYCLOAK_HOST: ${KEYCLOAK_HOST:-host.docker.internal:9079}
+    extra_hosts:
+      - host.docker.internal:host-gateway
   e2e-case-engine:
     build:
       context: ../
@@ -101,6 +106,8 @@ services:
     mem_limit: 512m
     environment:
       KEYCLOAK_HOST: ${KEYCLOAK_HOST:-host.docker.internal:9079}
+    extra_hosts:
+      - host.docker.internal:host-gateway
   e2e-redis:
     image: docker-internal.blueriq.com/redis7.2:1.0
     mem_limit: 256m

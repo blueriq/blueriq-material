@@ -3,19 +3,9 @@
   extends: ['local>blueriq/renovate-config:default.json5', ':prConcurrentLimit20', ':prHourlyLimit4'],
   enabledManagers: ['npm', 'maven', 'dockerfile', 'custom.regex', 'kubernetes'],
   kubernetes: {
-    managerFilePatterns: ['/^(build|release)\\.yaml$/'],
+    managerFilePatterns: ['/^(build|release)\\.yaml$/', '/^cypress/e2e\\.yaml$/'],
   },
   baseBranchPatterns: ['master'],
-  customManagers: [
-    {
-      customType: 'regex',
-      description: 'The pnpm version the Cypress image installs, which must match packageManager',
-      managerFilePatterns: ['/^cypress/Dockerfile\\.cypress$/'],
-      matchStrings: ['npm install -g pnpm@(?<currentValue>\\S+)'],
-      depNameTemplate: 'pnpm',
-      datasourceTemplate: 'npm',
-    },
-  ],
   packageRules: [
     {
       description: 'These Dockerfiles assemble the e2e test environment from the Blueriq releases a theme version is tested against; only the build images are kept up to date',
@@ -39,11 +29,6 @@
       matchPackageNames: ['typescript'],
       matchUpdateTypes: ['major', 'minor'],
       enabled: false,
-    },
-    {
-      description: 'pnpm moves in packageManager and the Cypress image together, so that they cannot drift apart',
-      matchPackageNames: ['pnpm'],
-      groupName: 'pnpm',
     },
   ],
 }
