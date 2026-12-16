@@ -51,11 +51,12 @@ spec:
       image: docker-internal.blueriq.com/docker:29.10.2-dind@sha256:ff6bd2b68a433ad63bb88db1db2087d0e6d1a5a913b3ca42dfe3cb3bd6475881
       securityContext:
         privileged: true
-      env:
-        # Without TLS, dockerd listens on tcp://0.0.0.0:2375 inside the pod.
-        - name: DOCKER_TLS_CERTDIR
-          value: ''
       args:
+        # Starting with dockerd stops the entrypoint from adding its default tcp://0.0.0.0:2375, which any pod in the
+        # cluster could reach: the daemon listens on the pod's loopback only, where DOCKER_HOST points.
+        - dockerd
+        - --host=unix:///var/run/docker.sock
+        - --host=tcp://127.0.0.1:2375
         # Docker's default 172.17.0.0/16 bridge would take the pod's route to the Jenkins controller (172.17.60.44).
         - --bip=100.100.0.1/24
         - --default-address-pool=base=100.100.16.0/20,size=24
