@@ -30,7 +30,7 @@ spec:
       args:
         - infinity
     - name: java-build
-      image: docker-internal.blueriq.com/build-java-jdk25:1.2@sha256:26ae978a6a9b867b4aa17679b248798ea2a8b23ab803c28c86db69f92a26ca94
+      image: docker-internal.blueriq.com/build-java-jdk25:1.3@sha256:0bdd354ba2cbdac3fa476ca829d389d682cc4083053a91019bcf911e654f87cd
       command:
         - sleep
       args:
