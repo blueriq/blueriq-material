@@ -16,7 +16,7 @@ spec:
         requests:
           memory: '4Gi'
     - name: nodejs-build
-      image: docker-internal.blueriq.com/nodejs-build:24.23.0-ubi-9.5-1736404036@sha256:e08778711cabf340d1dd30febbbf4dcd2ae8cac1efe5333c724abdc5e2ee2d98
+      image: docker-internal.blueriq.com/nodejs-build:24.24.0-ubi-9.5-1736404036@sha256:82a0bc48254b0944a2412ffe9f200997fdaa33531e3540f3214482f703cac3c3
       env:
         - name: TZ
           value: Europe/Amsterdam
