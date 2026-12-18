@@ -15,7 +15,7 @@ spec:
       args:
         - infinity
     - name: nodejs-build
-      image: docker-internal.blueriq.com/nodejs-build:24.22.3-ubi-9.5-1736404036@sha256:7e9198aa634cc1dac6cb57158dcccc2497b78272368c482ca1b1ff820c6f4351
+      image: docker-internal.blueriq.com/nodejs-build:24.23.0-ubi-9.5-1736404036@sha256:e08778711cabf340d1dd30febbbf4dcd2ae8cac1efe5333c724abdc5e2ee2d98
       env:
         - name: TZ
           value: Europe/Amsterdam
@@ -29,7 +29,7 @@ spec:
       args:
         - infinity
     - name: jfrog-cli
-      image: docker-internal.blueriq.com/jfrog/jfrog-cli-v2-jf:2.137.0@sha256:8289c7365b468120ce4c2e335898d4d3bd235cce881df206db9bd6a94a106c1e
+      image: docker-internal.blueriq.com/jfrog/jfrog-cli-v2-jf:2.138.1@sha256:5649ad6050a2bd9448decc44322289652fabb9903ac8a0a7b1be0a51207621ab
       env:
         - name: JFROG_CLI_AVOID_NEW_VERSION_WARNING
           value: 'true'
