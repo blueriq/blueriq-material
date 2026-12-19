@@ -16,7 +16,7 @@ spec:
         requests:
           memory: '4Gi'
     - name: nodejs-build
-      image: docker-internal.blueriq.com/nodejs-build:24.24.0-ubi-9.5-1736404036@sha256:82a0bc48254b0944a2412ffe9f200997fdaa33531e3540f3214482f703cac3c3
+      image: docker-internal.blueriq.com/nodejs-build:24.24.0-ubi-9.5-1736404036@sha256:f08335d30264101d4a8c1121784be8b12f95a068599f7b1d3336a73099528481
       env:
         - name: TZ
           value: Europe/Amsterdam
@@ -48,7 +48,7 @@ spec:
         - infinity
     # The Docker daemon the e2e stacks run on; the Jenkinsfile runs docker compose in this container.
     - name: dind
-      image: docker-internal.blueriq.com/docker:29.10.2-dind@sha256:13e787938caa6db4659ffe840640dddf1c406e2cff139d315df75c3407345ca5
+      image: docker-internal.blueriq.com/docker:29.10.2-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
       securityContext:
         privileged: true
       args:

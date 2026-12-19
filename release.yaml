@@ -15,7 +15,7 @@ spec:
       args:
         - infinity
     - name: nodejs-build
-      image: docker-internal.blueriq.com/nodejs-build:24.24.0-ubi-9.5-1736404036@sha256:82a0bc48254b0944a2412ffe9f200997fdaa33531e3540f3214482f703cac3c3
+      image: docker-internal.blueriq.com/nodejs-build:24.24.0-ubi-9.5-1736404036@sha256:f08335d30264101d4a8c1121784be8b12f95a068599f7b1d3336a73099528481
       env:
         - name: TZ
           value: Europe/Amsterdam
