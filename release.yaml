@@ -9,7 +9,7 @@ spec:
         requests:
           memory: '4Gi'
     - name: java-build
-      image: docker-internal.blueriq.com/build-java-jdk25:1.3@sha256:0bdd354ba2cbdac3fa476ca829d389d682cc4083053a91019bcf911e654f87cd
+      image: docker-internal.blueriq.com/build-java-jdk25:1.4@sha256:6361ad1b48e76c06e978b4fa20ff35e5bb546268e04eb4449c5dde5b07f6ecaf
       command:
         - sleep
       args:
