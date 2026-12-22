@@ -105,7 +105,7 @@
       <arg value="/c"/>
       <arg value="git"/>
       <arg value="clone"/>
-      <arg value="git@bq-gitlab.everest.nl:blueriq/blueriq.git"/>
+      <arg value="git@git.blueriq.com:blueriq/blueriq.git"/>
       <arg value="--depth"/>
       <arg value="1"/>
       <arg value="--branch"/>
