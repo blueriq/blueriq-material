@@ -38,7 +38,7 @@ spec:
     # Must stay on the cypress version in package.json, otherwise Cypress downloads its own binary at runtime, which the
     # CI firewall blocks.
     - name: cypress
-      image: docker-internal.blueriq.com/cypress/included:15.8.2@sha256:d40a3fef1bf215a6ee9f9966ec3dbd75f46ae55d6af288c1ef7522329fcfab8d
+      image: docker-internal.blueriq.com/cypress/included:15.21.2@sha256:ed569d6dd485deec4aed62269687c166c34d0fb78153d90b694d9b044a1a9450
       env:
         - name: TZ
           value: Europe/Amsterdam
