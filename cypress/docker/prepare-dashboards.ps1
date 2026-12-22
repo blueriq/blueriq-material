@@ -1,6 +1,6 @@
 param(
   [string] $RuntimeBranch = 'master',
-  [string] $RuntimeUrl = 'git@bq-gitlab.everest.nl:blueriq/blueriq.git',
+  [string] $RuntimeUrl = 'git@git.blueriq.com:blueriq/blueriq.git',
   [switch] $SkipCompose,
   [switch] $KeepPreparations
 )

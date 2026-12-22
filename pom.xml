@@ -12,8 +12,8 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <scm.connection>scm:git:git@bq-gitlab.everest.nl:blueriq/blueriq-material.git</scm.connection>
-    <scm.developerConnection>scm:git:git@bq-gitlab.everest.nl:blueriq/blueriq-material.git</scm.developerConnection>
+    <scm.connection>scm:git:git@git.blueriq.com:blueriq/blueriq-material.git</scm.connection>
+    <scm.developerConnection>scm:git:git@git.blueriq.com:blueriq/blueriq-material.git</scm.developerConnection>
     <scm.url>https://git.blueriq.com/blueriq/blueriq-material/tree/master</scm.url>
 
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
