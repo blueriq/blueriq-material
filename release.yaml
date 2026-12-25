@@ -29,7 +29,7 @@ spec:
       args:
         - infinity
     - name: jfrog-cli
-      image: docker-internal.blueriq.com/jfrog/jfrog-cli-v2-jf:2.138.1@sha256:5649ad6050a2bd9448decc44322289652fabb9903ac8a0a7b1be0a51207621ab
+      image: docker-internal.blueriq.com/jfrog/jfrog-cli-v2-jf:2.139.0@sha256:b0e2c170afe52dd540072b6f39d3fd69d93d31f15b54019d458531e29d1e57d6
       env:
         - name: JFROG_CLI_AVOID_NEW_VERSION_WARNING
           value: 'true'
