@@ -109,7 +109,7 @@ services:
     extra_hosts:
       - host.docker.internal:host-gateway
   e2e-redis:
-    image: docker-internal.blueriq.com/redis7.2:1.0
+    image: docker-internal.blueriq.com/redis8.2:1.0
     mem_limit: 256m
     environment:
       CONNECTION_PASSWORD: blueriq
