@@ -109,10 +109,9 @@ services:
     extra_hosts:
       - host.docker.internal:host-gateway
   e2e-redis:
-    image: docker-internal.blueriq.com/redis8.2:1.0
+    image: redis:8.2.13@sha256:af882a19a8c1a631440473ac3442aa399d0c3440a8f2634e74f3e8926d8038a8
+    command: [ "redis-server", "--requirepass", "blueriq", "--notify-keyspace-events", "g$$xKE" ]
     mem_limit: 256m
-    environment:
-      CONNECTION_PASSWORD: blueriq
   e2e-postgres:
     image: postgres:18.3-alpine@sha256:4da1a4828be12604092fa55311276f08f9224a74a62dcb4708bd7439e2a03911
     mem_limit: 512m
